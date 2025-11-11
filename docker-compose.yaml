@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: fullstack-app
+    ports:
+      - "3000:3000"   # Host 3001 → Container 3000 (avoids conflicts)
+    environment:
+      NODE_ENV: production
+    volumes:
+      - ./backend:/app/backend    # Optional: live reload backend
+      - ./frontend:/app/frontend  # Optional: live reload frontend
+    command: node server.js
